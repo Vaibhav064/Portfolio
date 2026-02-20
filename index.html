@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaibhav Bose — Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Vaibhav Bose — CSE student passionate about intelligent applications, data science, and web development." />
+
+    <!-- Google Fonts: Inter (body) & Playfair Display (headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Boxicons for icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+    <style>
+        /* ============================
+       CSS CUSTOM PROPERTIES
+       ============================ */
+        :root {
+            --espresso: #3C2A21;
+            --mocha: #93785B;
+            --latte: #D5CEA3;
+            --cream: #E5E5CB;
+            --cream-dark: #DAD9BB;
+            --white: #FAF9F4;
+            --text-dark: #2A1F15;
+            --text-mid: #5C4A38;
+            --card-bg: #F5F0E8;
+            --shadow-sm: 0 2px 12px rgba(60, 42, 33, 0.10);
+            --shadow-md: 0 6px 28px rgba(60, 42, 33, 0.14);
+            --shadow-lg: 0 14px 48px rgba(60, 42, 33, 0.18);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --nav-height: 70px;
+            --font-body: 'Inter', sans-serif;
+            --font-head: 'Playfair Display', serif;
+        }
+
+        /* ============================
+       RESET & BASE
+       ============================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ============================
+       UTILITY CLASSES
+       ============================ */
+        .section-tag {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--mocha);
+            background: rgba(147, 120, 91, 0.12);
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--espresso);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            color: var(--text-mid);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin-bottom: 48px;
+        }
+
+        section {
+            padding: 96px 0;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: 0 auto;
+        }
+
+        /* Reveal animation base */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================
+       NAVBAR
+       ============================ */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: background var(--transition), box-shadow var(--transition);
+        }
+
+        #navbar.scrolled {
+            background: rgba(229, 229, 203, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-inner {
+            width: min(1160px, 90%);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            color: var(--espresso);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo span {
+            color: var(--mocha);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            position: relative;
+            transition: color var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--mocha);
+            border-radius: 2px;
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--espresso);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--espresso);
+            color: var(--cream) !important;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.88rem !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--mocha) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--espresso);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* Mobile nav */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: rgba(229, 229, 203, 0.98);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                gap: 0;
+                padding: 16px 0 32px;
+                transform: translateY(-110%);
+                transition: transform var(--transition);
+                box-shadow: var(--shadow-md);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                padding: 14px 32px;
+                width: 100%;
+            }
+
+            .nav-cta {
+                border-radius: 0;
+            }
+        }
+
+        /* ============================
+       HERO SECTION
+       ============================ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: var(--nav-height);
+            background: linear-gradient(135deg, var(--cream) 0%, #EDE7D0 60%, var(--latte) 100%);
+        }
+
+        /* Decorative coffee rings/blobs */
+        #hero::before,
+        #hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        #hero::before {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(147, 120, 91, 0.15) 0%, transparent 70%);
+            top: -100px;
+            right: -80px;
+        }
+
+        #hero::after {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(60, 42, 33, 0.07) 0%, transparent 70%);
+            bottom: 40px;
+            left: -60px;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--mocha);
+            background: rgba(147, 120, 91, 0.1);
+            border: 1px solid rgba(147, 120, 91, 0.25);
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge i {
+            font-size: 1rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-head);
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            color: var(--espresso);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-title .highlight {
+            color: var(--mocha);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            max-width: 480px;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--espresso);
+            color: var(--cream);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background: var(--mocha);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--espresso);
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 2px solid var(--mocha);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background var(--transition), color var(--transition), transform var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: var(--espresso);
+            color: var(--cream);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Visual - Coffee Cup Illustration */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #F2EDD9, #EAE3C8);
+            border: 1px solid rgba(147, 120, 91, 0.22);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+        }
+
+        /* SVG Cup wrapper */
+        .coffee-svg-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 22px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .hero-card-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .hero-card-header .tagline {
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--mocha);
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .hero-card-title {
+            font-family: var(--font-head);
+            font-size: 1.35rem;
+            color: var(--espresso);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .hero-stat {
+            background: rgba(60, 42, 33, 0.06);
+            border: 1px solid rgba(147, 120, 91, 0.18);
+            border-radius: var(--radius-sm);
+            padding: 14px 10px 12px;
+            text-align: center;
+            transition: background var(--transition), transform var(--transition);
+        }
+
+        .hero-stat:hover {
+            background: rgba(60, 42, 33, 0.11);
+            transform: translateY(-2px);
+        }
+
+        .hero-stat i {
+            font-size: 1.2rem;
+            color: var(--mocha);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat .num {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            color: var(--espresso);
+            font-weight: 700;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .hero-stat .label {
+            font-size: 0.7rem;
+            color: var(--mocha);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 36px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-badge {
+                margin: 0 auto 24px;
+            }
+        }
+
+        /* ============================
+       ABOUT SECTION
+       ============================ */
+        #about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-mid);
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            line-height: 1.85;
+        }
+
+        .about-text .about-highlight {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--latte) 100%);
+            border-left: 4px solid var(--mocha);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 16px 20px;
+            margin: 24px 0;
+            font-style: italic;
+            color: var(--espresso);
+            font-size: 1rem;
+        }
+
+        .about-facts {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .fact-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 22px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition);
+            border: 1px solid rgba(147, 120, 91, 0.12);
+        }
+
+        .fact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .fact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--mocha), var(--espresso));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--cream);
+            flex-shrink: 0;
+        }
+
+        .fact-content h4 {
+            font-family: var(--font-head);
+            font-size: 1rem;
+            color: var(--espresso);
+            margin-bottom: 4px;
+        }
+
+        .fact-content p {
+            font-size: 0.9rem;
+            color: var(--text-mid);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 860px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* ============================
+       SKILLS SECTION
+       ============================ */
+        #skills {
+            background: var(--cream);
+        }
+
+        .skills-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .skill-category {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(147, 120, 91, 0.12);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skill-category h3 {
+            font-family: var(--font-head);
+            font-size: 1.15rem;
+            color: var(--espresso);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-category h3 i {
+            color: var(--mocha);
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--cream);
+            color: var(--espresso);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(147, 120, 91, 0.22);
+            transition: background var(--transition), color var(--transition), transform var(--transition);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: var(--espresso);
+            color: var(--cream);
+            transform: scale(1.05);
+        }
+
+        /* ============================
+       EXPERIENCE SECTION
+       ============================ */
+        #experience {
+            background: var(--white);
+        }
+
+        .timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+            padding-left: 48px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--mocha), var(--latte));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -40px;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            background: var(--mocha);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px rgba(147, 120, 91, 0.3);
+        }
+
+        .exp-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 28px 32px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(147, 120, 91, 0.13);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .exp-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .exp-title h3 {
+            font-family: var(--font-head);
+            font-size: 1.25rem;
+            color: var(--espresso);
+        }
+
+        .exp-title span {
+            font-size: 0.88rem;
+            color: var(--mocha);
+            font-weight: 600;
+        }
+
+        .exp-date {
+            background: var(--cream);
+            color: var(--text-mid);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 5px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(147, 120, 91, 0.2);
+            white-space: nowrap;
+        }
+
+        .exp-card p {
+            color: var(--text-mid);
+            font-size: 0.97rem;
+            line-height: 1.75;
+        }
+
+        .exp-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .exp-tag {
+            background: rgba(60, 42, 33, 0.07);
+            color: var(--espresso);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        /* ============================
+       PROJECTS SECTION
+       ============================ */
+        #projects {
+            background: var(--cream);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(147, 120, 91, 0.12);
+            transition: transform var(--transition), box-shadow var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-banner {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.85;
+        }
+
+        .banner-ai {
+            background: linear-gradient(135deg, #2A1F15, #5C4A38);
+        }
+
+        .banner-search {
+            background: linear-gradient(135deg, #3C2A21, #93785B);
+        }
+
+        .banner-attelp {
+            background: linear-gradient(135deg, #4A3728, #7A6347);
+        }
+
+        .banner-cafe {
+            background: linear-gradient(135deg, #2E1D0E, #6B4C2E);
+        }
+
+        .project-banner .icon {
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-family: var(--font-head);
+            font-size: 1.15rem;
+            color: var(--espresso);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            font-size: 0.92rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+            flex: 1;
+            margin-bottom: 18px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .tech-badge {
+            background: var(--cream);
+            color: var(--mocha);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 50px;
+            border: 1px solid rgba(147, 120, 91, 0.2);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--espresso);
+            border: 1.5px solid rgba(60, 42, 33, 0.2);
+            padding: 7px 16px;
+            border-radius: 50px;
+            transition: background var(--transition), color var(--transition), border-color var(--transition);
+        }
+
+        .project-link:hover {
+            background: var(--espresso);
+            color: var(--cream);
+            border-color: var(--espresso);
+        }
+
+        /* ============================
+       CONTACT / FOOTER SECTION
+       ============================ */
+        #contact {
+            background: var(--espresso);
+            color: var(--cream);
+            padding: 80px 0 40px;
+        }
+
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+            margin-bottom: 60px;
+        }
+
+        .contact-left .section-tag {
+            background: rgba(213, 206, 163, 0.15);
+            color: var(--latte);
+        }
+
+        .contact-left .section-title {
+            color: var(--cream);
+        }
+
+        .contact-left p {
+            color: rgba(213, 206, 163, 0.85);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 460px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-link-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(213, 206, 163, 0.15);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+            transition: background var(--transition), border-color var(--transition), transform var(--transition);
+        }
+
+        .contact-link-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(213, 206, 163, 0.35);
+            transform: translateX(6px);
+        }
+
+        .contact-link-item .cli-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(147, 120, 91, 0.3);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--latte);
+            flex-shrink: 0;
+        }
+
+        .contact-link-item .cli-info h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: rgba(213, 206, 163, 0.6);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .contact-link-item .cli-info a,
+        .contact-link-item .cli-info span {
+            font-size: 0.97rem;
+            color: var(--cream);
+            font-weight: 500;
+            transition: color var(--transition);
+        }
+
+        .contact-link-item .cli-info a:hover {
+            color: var(--latte);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(213, 206, 163, 0.12);
+            padding-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-signoff {
+            font-family: var(--font-head);
+            font-size: 1rem;
+            color: rgba(213, 206, 163, 0.7);
+            font-style: italic;
+        }
+
+        .footer-signoff span {
+            color: var(--latte);
+        }
+
+        .footer-copy {
+            font-size: 0.82rem;
+            color: rgba(213, 206, 163, 0.45);
+        }
+
+        @media (max-width: 800px) {
+            .contact-wrap {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        /* ============================
+       SCROLL TO TOP BUTTON
+       ============================ */
+        #scrollTop {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 46px;
+            height: 46px;
+            background: var(--espresso);
+            color: var(--cream);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--transition), transform var(--transition), background var(--transition);
+            box-shadow: var(--shadow-md);
+            z-index: 900;
+        }
+
+        #scrollTop.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #scrollTop:hover {
+            background: var(--mocha);
+        }
+
+        /* ============================
+           BREW INTERLUDE SECTION
+           ============================ */
+        #brew {
+            min-height: 100vh;
+            background: linear-gradient(160deg, #2A1A0F 0%, #3C2A21 40%, #1E1208 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+
+
+        /* Subtle grain texture overlay */
+        #brew::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .brew-stage {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        /* ---- Bean rain ---- */
+        .brew-beans-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .brew-bean {
+            position: absolute;
+            top: -60px;
+            opacity: 0;
+            animation: beanFall 0s linear forwards;
+        }
+
+        @keyframes beanFall {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* ---- Grinder ---- */
+        .brew-grinder {
+            width: 90px;
+            height: 110px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(-30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            margin-bottom: -10px;
+        }
+
+        .brew-stage.phase-grind .brew-grinder,
+        .brew-stage.phase-brew .brew-grinder,
+        .brew-stage.phase-steam .brew-grinder,
+        .brew-stage.phase-serve .brew-grinder {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grinder-body {
+            animation: none;
+        }
+
+        .brew-stage.phase-grind .grinder-wheel {
+            animation: grindSpin 0.4s linear infinite;
+            transform-origin: 50% 50%;
+        }
+
+        @keyframes grindSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* powder pour */
+        .grinder-pour {
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 0;
+            background: #93785B;
+            border-radius: 0 0 4px 4px;
+            transition: height 1.5s ease;
+        }
+
+        .brew-stage.phase-brew .grinder-pour,
+        .brew-stage.phase-steam .grinder-pour,
+        .brew-stage.phase-serve .grinder-pour {
+            height: 30px;
+        }
+
+        /* ---- Coffee Cup ---- */
+        .brew-cup-wrap {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .brew-cup-svg {
+            transition: transform 1.2s cubic-bezier(.22, 1, .36, 1), filter 1.2s ease;
+            filter: drop-shadow(0 0 0px rgba(213, 206, 163, 0));
+        }
+
+        .brew-stage.phase-serve .brew-cup-svg {
+            transform: scale(1.18) translateY(-10px);
+            filter: drop-shadow(0 0 28px rgba(213, 206, 163, 0.22));
+        }
+
+        /* Coffee fill inside cup (clip-path reveal) */
+        .coffee-fill-rect {
+            transform-origin: bottom;
+            transform: scaleY(0);
+            transition: transform 1.8s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .brew-stage.phase-brew .coffee-fill-rect,
+        .brew-stage.phase-steam .coffee-fill-rect,
+        .brew-stage.phase-serve .coffee-fill-rect {
+            transform: scaleY(1);
+        }
+
+        /* ---- Steam ---- */
+        .steam-line {
+            stroke-dasharray: 40;
+            stroke-dashoffset: 40;
+            transition: stroke-dashoffset 0s;
+        }
+
+        .brew-stage.phase-steam .steam-line,
+        .brew-stage.phase-serve .steam-line {
+            animation: steamRise 1.8s cubic-bezier(.4, 0, .6, 1) infinite;
+        }
+
+        @keyframes steamRise {
+            0% {
+                stroke-dashoffset: 40;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.75;
+            }
+
+            100% {
+                stroke-dashoffset: -24;
+                opacity: 0;
+            }
+        }
+
+        /* Cup serve pulse */
+        @keyframes cupServe {
+
+            0%,
+            100% {
+                transform: scale(1.18) translateY(-10px);
+            }
+
+            50% {
+                transform: scale(1.21) translateY(-13px);
+            }
+        }
+
+        .brew-stage.phase-serve .brew-cup-svg {
+            animation: cupServe 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 28px rgba(213, 206, 163, 0.22));
+        }
+
+        /* ---- Status label ---- */
+        .brew-label {
+            margin-top: 32px;
+            font-family: var(--font-head);
+            font-style: italic;
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #E8DEBB 0%, #D5CEA3 45%, #C4A96A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+            opacity: 0;
+            transform: translateY(14px);
+            filter: blur(4px);
+            transition: opacity 0.6s cubic-bezier(.4, 0, .2, 1),
+                transform 0.6s cubic-bezier(.4, 0, .2, 1),
+                filter 0.6s ease;
+            text-align: center;
+        }
+
+        .brew-sublabel {
+            margin-top: 10px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(147, 120, 91, 0.85);
+            letter-spacing: 0.03em;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+            text-align: center;
+        }
+
+        /* Thin decorative rule between label and sublabel */
+        .brew-rule {
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(147, 120, 91, 0.5), transparent);
+            margin: 12px auto 0;
+            transition: width 0.7s ease 0.15s;
+        }
+
+        .brew-stage.phase-grind .brew-rule,
+        .brew-stage.phase-brew .brew-rule,
+        .brew-stage.phase-steam .brew-rule,
+        .brew-stage.phase-serve .brew-rule {
+            width: 120px;
+        }
+
+        .brew-stage.phase-grind .brew-label,
+        .brew-stage.phase-brew .brew-label,
+        .brew-stage.phase-steam .brew-label,
+        .brew-stage.phase-serve .brew-label {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        .brew-stage.phase-grind .brew-sublabel,
+        .brew-stage.phase-brew .brew-sublabel,
+        .brew-stage.phase-steam .brew-sublabel,
+        .brew-stage.phase-serve .brew-sublabel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Progress dots — pill-shaped */
+        .brew-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 22px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .brew-stage.phase-grind .brew-dots,
+        .brew-stage.phase-brew .brew-dots,
+        .brew-stage.phase-steam .brew-dots,
+        .brew-stage.phase-serve .brew-dots {
+            opacity: 1;
+        }
+
+        .brew-dot {
+            width: 20px;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(147, 120, 91, 0.25);
+            transition: background 0.4s ease, width 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .brew-dot.active {
+            width: 32px;
+            background: var(--latte);
+            box-shadow: 0 0 8px rgba(213, 206, 163, 0.4);
+        }
+
+        /* ---- CTA Button — ghost style ---- */
+        .brew-cta {
+            margin-top: 36px;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.8s cubic-bezier(.4, 0, .2, 1),
+                transform 0.8s cubic-bezier(.4, 0, .2, 1);
+            pointer-events: none;
+            background: transparent;
+            border: 1px solid rgba(196, 169, 106, 0.4);
+            color: rgba(232, 222, 187, 0.85);
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 13px 36px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shimmer sweep on hover */
+        .brew-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 0%, rgba(213, 206, 163, 0.12) 50%, transparent 100%);
+            transition: left 0.6s ease;
+        }
+
+        .brew-cta:hover::before {
+            left: 170%;
+        }
+
+        .brew-cta:hover {
+            border-color: rgba(196, 169, 106, 0.7);
+            color: #EDE5C8;
+            box-shadow: 0 0 18px rgba(196, 169, 106, 0.12);
+        }
+
+        .brew-cta .cta-icon {
+            font-size: 1rem;
+            opacity: 0.7;
+            flex-shrink: 0;
+        }
+
+        .brew-cta .cta-arrow {
+            display: inline-block;
+            opacity: 0.55;
+            animation: ctaBounce 1.8s cubic-bezier(.4, 0, .6, 1) infinite;
+        }
+
+        @keyframes ctaBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(4px);
+            }
+        }
+
+        .brew-stage.phase-serve .brew-cta {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+
+        /* ============================
+           RESPONSIVE MISC
+           ============================ */
+        @media (max-width: 600px) {
+            section {
+                padding: 68px 0;
+            }
+
+            .timeline {
+                padding-left: 36px;
+            }
+
+            .exp-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================
+       NAVBAR
+       ======================== -->
+    <nav id="navbar" aria-label="Primary navigation">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">VB<span>.</span></a>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li><a href="#hero" role="menuitem">Home</a></li>
+                <li><a href="#about" role="menuitem">About</a></li>
+                <li><a href="#skills" role="menuitem">Skills</a></li>
+                <li><a href="#experience" role="menuitem">Experience</a></li>
+                <li><a href="#projects" role="menuitem">Projects</a></li>
+                <li><a href="#contact" role="menuitem" class="nav-cta">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================
+       HERO
+       ======================== -->
+    <section id="hero">
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class='bx bx-coffee-togo'></i>
+                    Available for Opportunities
+                </div>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="highlight">Vaibhav Bose.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    I'm a Computer Science &amp; Engineering student passionate about building
+                    <strong>intelligent applications</strong> and <strong>intuitive web experiences</strong>.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn-primary">
+                        <i class='bx bx-grid-alt'></i> View Projects
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        <i class='bx bx-envelope'></i> Get in Touch
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Visual Card -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-card">
+                    <!-- Custom inline SVG coffee cup in espresso/mocha palette -->
+                    <div class="coffee-svg-wrap">
+                        <svg width="100" height="96" viewBox="0 0 100 96" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- Steam lines -->
+                            <path d="M34 10 Q36 4 34 0" stroke="#93785B" stroke-width="2" stroke-linecap="round"
+                                fill="none" opacity="0.7" />
+                            <path d="M50 12 Q52 5 50 0" stroke="#93785B" stroke-width="2" stroke-linecap="round"
+                                fill="none" opacity="0.7" />
+                            <path d="M66 10 Q68 4 66 0" stroke="#93785B" stroke-width="2" stroke-linecap="round"
+                                fill="none" opacity="0.7" />
+                            <!-- Cup body -->
+                            <path d="M18 22 L26 80 Q27 86 34 86 L66 86 Q73 86 74 80 L82 22 Z" fill="#3C2A21" />
+                            <!-- Cup rim -->
+                            <rect x="14" y="18" width="72" height="8" rx="4" fill="#5C3D2E" />
+                            <!-- Coffee liquid -->
+                            <ellipse cx="50" cy="26" rx="32" ry="5" fill="#6B4226" />
+                            <!-- Highlight on cup -->
+                            <path d="M26 32 Q24 56 28 74" stroke="rgba(255,255,255,0.12)" stroke-width="4"
+                                stroke-linecap="round" fill="none" />
+                            <!-- Saucer -->
+                            <ellipse cx="50" cy="88" rx="38" ry="7" fill="#93785B" />
+                            <ellipse cx="50" cy="88" rx="30" ry="5" fill="#A8906F" />
+                            <!-- Handle -->
+                            <path d="M82 32 Q96 32 96 50 Q96 68 82 68" stroke="#5C3D2E" stroke-width="6"
+                                stroke-linecap="round" fill="none" />
+                        </svg>
+                    </div>
+                    <div class="hero-card-header">
+                        <span class="tagline">Developer & Creator</span>
+                        <p class="hero-card-title">Brewed with Code</p>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <i class='bx bxs-briefcase-alt-2'></i>
+                            <span class="num">2+</span>
+                            <span class="label">Internships</span>
+                        </div>
+                        <div class="hero-stat">
+                            <i class='bx bxs-layer'></i>
+                            <span class="num">4+</span>
+                            <span class="label">Projects</span>
+                        </div>
+                        <div class="hero-stat">
+                            <i class='bx bxs-chip'></i>
+                            <span class="num">10+</span>
+                            <span class="label">Technologies</span>
+                        </div>
+                        <div class="hero-stat">
+                            <i class='bx bxs-graduation'></i>
+                            <span class="num">MBM</span>
+                            <span class="label">University</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       BREW INTERLUDE
+       ======================== -->
+    <section id="brew" aria-label="Coffee brewing interlude">
+        <!-- Floating beans bg -->
+        <div class="brew-beans-container" id="brewBeans"></div>
+
+        <div class="brew-stage" id="brewStage">
+            <!-- Grinder -->
+            <div class="brew-grinder">
+                <svg width="90" height="110" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Hopper -->
+                    <path d="M22 8 L68 8 L62 42 L28 42 Z" fill="#5C3D2E" opacity="0.9" />
+                    <rect x="32" y="4" width="26" height="8" rx="4" fill="#93785B" opacity="0.85" />
+                    <!-- Body -->
+                    <rect x="20" y="42" width="50" height="44" rx="8" fill="#3C2A21" opacity="0.95" />
+                    <rect x="24" y="46" width="42" height="36" rx="5" fill="#2A1A0F" opacity="0.6" />
+                    <!-- Grinder wheel -->
+                    <g class="grinder-wheel">
+                        <circle cx="45" cy="64" r="13" stroke="#93785B" stroke-width="2.5" fill="none" opacity="0.7" />
+                        <circle cx="45" cy="64" r="4" fill="#93785B" opacity="0.9" />
+                        <line x1="45" y1="51" x2="45" y2="57" stroke="#93785B" stroke-width="2" opacity="0.8" />
+                        <line x1="45" y1="71" x2="45" y2="77" stroke="#93785B" stroke-width="2" opacity="0.8" />
+                        <line x1="32" y1="64" x2="38" y2="64" stroke="#93785B" stroke-width="2" opacity="0.8" />
+                        <line x1="52" y1="64" x2="58" y2="64" stroke="#93785B" stroke-width="2" opacity="0.8" />
+                    </g>
+                    <!-- Handle -->
+                    <rect x="62" y="58" width="20" height="5" rx="2.5" fill="#93785B" opacity="0.6" />
+                    <circle cx="82" cy="60.5" r="4" fill="#D5CEA3" opacity="0.7" />
+                    <!-- Base -->
+                    <rect x="16" y="86" width="58" height="10" rx="5" fill="#5C3D2E" opacity="0.8" />
+                    <!-- Powder spout -->
+                    <rect x="38" y="96" width="14" height="6" rx="3" fill="#3C2A21" opacity="0.9" />
+                </svg>
+                <div class="grinder-pour"></div>
+            </div>
+
+            <!-- Coffee cup -->
+            <div class="brew-cup-wrap">
+                <svg class="brew-cup-svg" width="150" height="140" viewBox="0 0 150 140" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <!-- Steam lines (behind) -->
+                    <path class="steam-line" d="M58 22 Q54 12 58 4" stroke="#D5CEA3" stroke-width="2.2"
+                        stroke-linecap="round" fill="none" opacity="0.7" />
+                    <path class="steam-line" d="M75 18 Q71 8 75 0" stroke="#D5CEA3" stroke-width="2.2"
+                        stroke-linecap="round" fill="none" opacity="0.8" style="animation-delay:0.35s" />
+                    <path class="steam-line" d="M92 22 Q88 12 92 4" stroke="#D5CEA3" stroke-width="2.2"
+                        stroke-linecap="round" fill="none" opacity="0.7" style="animation-delay:0.7s" />
+                    <!-- Saucer -->
+                    <ellipse cx="75" cy="126" rx="52" ry="10" fill="#93785B" opacity="0.55" />
+                    <ellipse cx="75" cy="126" rx="40" ry="7" fill="#A8906F" opacity="0.45" />
+                    <!-- Cup body (clip path for fill) -->
+                    <defs>
+                        <clipPath id="cupClip">
+                            <path d="M28 34 L36 112 Q37 118 45 118 L105 118 Q113 118 114 112 L122 34 Z" />
+                        </clipPath>
+                    </defs>
+                    <!-- Cup outer -->
+                    <path d="M28 34 L36 112 Q37 118 45 118 L105 118 Q113 118 114 112 L122 34 Z" fill="#D5CEA3"
+                        opacity="0.95" />
+                    <!-- Coffee fill (animated reveal from bottom) -->
+                    <rect class="coffee-fill-rect" x="0" y="0" width="150" height="140" fill="#6B4226" opacity="0.82"
+                        clip-path="url(#cupClip)" />
+                    <!-- Liquid surface shimmer -->
+                    <ellipse cx="75" cy="34" rx="43" ry="6" fill="#4A2C14" opacity="0.5" />
+                    <!-- Cup rim -->
+                    <rect x="24" y="28" width="102" height="10" rx="5" fill="#EAE3C8" opacity="0.95" />
+                    <!-- Highlight -->
+                    <path d="M38 48 Q35 80 39 108" stroke="rgba(255,255,255,0.13)" stroke-width="5"
+                        stroke-linecap="round" fill="none" />
+                    <!-- Handle -->
+                    <path d="M122 46 Q140 46 140 65 Q140 84 122 84" stroke="#93785B" stroke-width="6"
+                        stroke-linecap="round" fill="none" opacity="0.85" />
+                </svg>
+            </div>
+
+            <!-- Text labels -->
+            <p class="brew-label" id="brewLabel">Grinding the Beans&hellip;</p>
+            <div class="brew-rule"></div>
+            <p class="brew-sublabel" id="brewSublabel">Just a moment, crafting something special</p>
+
+            <!-- Progress dots -->
+            <div class="brew-dots">
+                <div class="brew-dot active" id="bd0"></div>
+                <div class="brew-dot" id="bd1"></div>
+                <div class="brew-dot" id="bd2"></div>
+                <div class="brew-dot" id="bd3"></div>
+            </div>
+
+            <!-- CTA -->
+            <button class="brew-cta" id="brewCta"
+                onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+                <i class='bx bx-coffee-togo cta-icon'></i>
+                Take a sip &amp; continue
+                <span class="cta-arrow">↓</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================
+       ABOUT
+       ======================== -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <span class="section-tag">About Me</span>
+                    <h2 class="section-title">A Developer with a Side of Melody &amp; Coffee</h2>
+                    <p>
+                        I'm currently pursuing a Bachelor of Engineering in Computer Science and Engineering at
+                        <strong>MBM University, Jodhpur</strong>. I have a deep passion for computer science,
+                        data science, and analytics — areas where I constantly push my curiosity to build
+                        meaningful, intelligent solutions.
+                    </p>
+                    <p>
+                        My journey ranges from visualizing complex datasets in Power BI to training models on
+                        defense-grade imagery. I love the moment when data transforms into insight and code
+                        becomes an experience.
+                    </p>
+                    <div class="about-highlight">
+                        "After a long day of coding or midterms, my favorite way to unwind is by relaxing
+                        with a warm cup of coffee. ☕"
+                    </div>
+                    <p>
+                        Outside the IDE, I'm a keyboard artist for my university's <strong>Sargam Club</strong>
+                        — because good code and good music share the same rhythm.
+                    </p>
+                </div>
+
+                <div class="about-facts reveal" style="transition-delay: 0.15s;">
+                    <div class="fact-card">
+                        <div class="fact-icon"><i class='bx bxs-graduation'></i></div>
+                        <div class="fact-content">
+                            <h4>Education</h4>
+                            <p>BE in CS&amp;E, MBM University, Jodhpur</p>
+                        </div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon"><i class='bx bxs-bar-chart-alt-2'></i></div>
+                        <div class="fact-content">
+                            <h4>Interests</h4>
+                            <p>Data Science, Analytics, Intelligent Systems</p>
+                        </div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon"><i class='bx bxs-music'></i></div>
+                        <div class="fact-content">
+                            <h4>Sargam Club</h4>
+                            <p>Keyboard artist at MBM University's music club</p>
+                        </div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon"><i class='bx bxs-coffee-bean'></i></div>
+                        <div class="fact-content">
+                            <h4>Fuel</h4>
+                            <p>Powered by coffee and late-night problem solving</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       SKILLS
+       ======================== -->
+    <section id="skills">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-tag">Technical Arsenal</span>
+                <h2 class="section-title">Skills &amp; Technologies</h2>
+                <p class="section-subtitle">A blend of languages, frameworks, and tools I've crafted solutions with.</p>
+            </div>
+            <div class="skills-categories">
+                <div class="skill-category reveal">
+                    <h3><i class='bx bxs-coffee'></i> Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                    </div>
+                </div>
+                <div class="skill-category reveal" style="transition-delay: 0.1s;">
+                    <h3><i class='bx bxs-wrench'></i> Frameworks &amp; Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MERN Stack</span>
+                        <span class="skill-tag">OpenCV</span>
+                        <span class="skill-tag">Flask</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Git / GitHub</span>
+                        <span class="skill-tag">React.js</span>
+                    </div>
+                </div>
+                <div class="skill-category reveal" style="transition-delay: 0.2s;">
+                    <h3><i class='bx bxs-cloud'></i> Databases &amp; Cloud</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       EXPERIENCE
+       ======================== -->
+    <section id="experience">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-tag">Work Experience</span>
+                <h2 class="section-title">Where I've Brewed My Skills</h2>
+                <p class="section-subtitle">Internships that shaped my thinking and sharpened my craft.</p>
+            </div>
+            <div class="timeline">
+
+                <!-- Celebal Technologies -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div class="exp-title">
+                                <h3>Celebal Technologies</h3>
+                                <span>Summer Intern</span>
+                            </div>
+                            <span class="exp-date">June 2025 – July 2025</span>
+                        </div>
+                        <p>
+                            Worked on an <strong>Employee Skill Evaluation</strong> project leveraging Power BI for
+                            end-to-end
+                            reporting. Built robust data models, created calculated measures using <strong>DAX</strong>
+                            for
+                            custom KPIs, and delivered actionable dashboards to help management identify skill gaps and
+                            training opportunities at scale.
+                        </p>
+                        <div class="exp-tags">
+                            <span class="exp-tag">Power BI</span>
+                            <span class="exp-tag">DAX</span>
+                            <span class="exp-tag">Data Modeling</span>
+                            <span class="exp-tag">KPI Dashboards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DRDO -->
+                <div class="timeline-item reveal" style="transition-delay: 0.15s;">
+                    <div class="timeline-dot"></div>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div class="exp-title">
+                                <h3>DRDO, Jodhpur</h3>
+                                <span>Summer Intern</span>
+                            </div>
+                            <span class="exp-date">June 2024 – July 2024</span>
+                        </div>
+                        <p>
+                            Researched and applied advanced <strong>image processing techniques</strong> using Python
+                            and
+                            OpenCV on defence-related datasets. Explored real-world challenges in image segmentation,
+                            noise reduction, and feature extraction, contributing to applied research in a high-stakes
+                            technical environment.
+                        </p>
+                        <div class="exp-tags">
+                            <span class="exp-tag">Python</span>
+                            <span class="exp-tag">OpenCV</span>
+                            <span class="exp-tag">Image Processing</span>
+                            <span class="exp-tag">Research</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       PROJECTS
+       ======================== -->
+    <section id="projects">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-tag">My Work</span>
+                <h2 class="section-title">Projects on the Menu</h2>
+                <p class="section-subtitle">A curated selection of what I've built — from AI tutors to virtual cafés.
+                </p>
+            </div>
+            <div class="projects-grid">
+
+                <!-- AI English Tutor -->
+                <article class="project-card reveal">
+                    <div class="project-banner banner-ai">
+                        <!-- AI Tutor: open book + neural glow -->
+                        <svg width="160" height="110" viewBox="0 0 160 110" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1;">
+                            <!-- Decorative dots -->
+                            <circle cx="20" cy="20" r="3" fill="#D5CEA3" opacity="0.25" />
+                            <circle cx="140" cy="25" r="4" fill="#93785B" opacity="0.3" />
+                            <circle cx="145" cy="85" r="2.5" fill="#D5CEA3" opacity="0.2" />
+                            <circle cx="15" cy="90" r="3" fill="#93785B" opacity="0.25" />
+                            <!-- Connecting neural lines -->
+                            <line x1="80" y1="30" x2="40" y2="58" stroke="#93785B" stroke-width="1" opacity="0.4" />
+                            <line x1="80" y1="30" x2="120" y2="58" stroke="#93785B" stroke-width="1" opacity="0.4" />
+                            <line x1="40" y1="58" x2="60" y2="85" stroke="#93785B" stroke-width="1" opacity="0.3" />
+                            <line x1="120" y1="58" x2="100" y2="85" stroke="#93785B" stroke-width="1" opacity="0.3" />
+                            <!-- Book left page -->
+                            <path d="M48 38 Q56 35 80 36 L80 88 Q56 87 48 90 Z" fill="#D5CEA3" opacity="0.92" />
+                            <!-- Book right page -->
+                            <path d="M80 36 Q104 35 112 38 L112 90 Q104 87 80 88 Z" fill="#EAE3C8" opacity="0.85" />
+                            <!-- Book spine -->
+                            <rect x="78" y="34" width="4" height="56" rx="2" fill="#93785B" opacity="0.7" />
+                            <!-- Lines on pages -->
+                            <line x1="55" y1="50" x2="76" y2="50" stroke="#93785B" stroke-width="1.5" opacity="0.4" />
+                            <line x1="55" y1="58" x2="74" y2="58" stroke="#93785B" stroke-width="1.5" opacity="0.4" />
+                            <line x1="55" y1="66" x2="72" y2="66" stroke="#93785B" stroke-width="1.5" opacity="0.4" />
+                            <line x1="55" y1="74" x2="75" y2="74" stroke="#93785B" stroke-width="1.5" opacity="0.4" />
+                            <line x1="84" y1="50" x2="105" y2="50" stroke="#93785B" stroke-width="1.5" opacity="0.3" />
+                            <line x1="84" y1="58" x2="103" y2="58" stroke="#93785B" stroke-width="1.5" opacity="0.3" />
+                            <line x1="84" y1="66" x2="105" y2="66" stroke="#93785B" stroke-width="1.5" opacity="0.3" />
+                            <!-- Glow node at top -->
+                            <circle cx="80" cy="29" r="6" fill="#D5CEA3" opacity="0.85" />
+                            <circle cx="80" cy="29" r="10" fill="#D5CEA3" opacity="0.18" />
+                            <circle cx="40" cy="57" r="4" fill="#93785B" opacity="0.6" />
+                            <circle cx="120" cy="57" r="4" fill="#93785B" opacity="0.6" />
+                        </svg>
+                    </div>
+                    <div class="project-body">
+                        <h3>AI Powered English Tutor</h3>
+                        <p>
+                            An interactive learning platform powered by the <strong>Gemini API</strong> for automated
+                            essay and grammar evaluation. Provides personalized feedback to help learners improve
+                            their English proficiency with intelligent, context-aware hints.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-badge">React.js</span>
+                            <span class="tech-badge">Tailwind CSS</span>
+                            <span class="tech-badge">Gemini API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://english-ai-tutor-sage.vercel.app/" target="_blank" rel="noopener"
+                                class="project-link">
+                                <i class='bx bx-link-external'></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Google Search Analysis -->
+                <article class="project-card reveal" style="transition-delay: 0.1s;">
+                    <div class="project-banner banner-search">
+                        <!-- Search Analysis: magnifier + data bars -->
+                        <svg width="160" height="110" viewBox="0 0 160 110" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1;">
+                            <!-- Background bars (chart) -->
+                            <rect x="30" y="74" width="12" height="22" rx="3" fill="#D5CEA3" opacity="0.15" />
+                            <rect x="46" y="58" width="12" height="38" rx="3" fill="#D5CEA3" opacity="0.18" />
+                            <rect x="62" y="46" width="12" height="50" rx="3" fill="#D5CEA3" opacity="0.22" />
+                            <rect x="78" y="62" width="12" height="34" rx="3" fill="#D5CEA3" opacity="0.15" />
+                            <!-- Trend line -->
+                            <polyline points="36,74 52,60 68,47 84,63" stroke="#D5CEA3" stroke-width="2" fill="none"
+                                opacity="0.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- Dots on trend -->
+                            <circle cx="36" cy="74" r="3" fill="#D5CEA3" opacity="0.6" />
+                            <circle cx="52" cy="60" r="3" fill="#D5CEA3" opacity="0.6" />
+                            <circle cx="68" cy="47" r="3" fill="#D5CEA3" opacity="0.6" />
+                            <!-- Magnifier circle -->
+                            <circle cx="100" cy="48" r="24" stroke="#D5CEA3" stroke-width="3.5"
+                                fill="rgba(213,206,163,0.07)" opacity="0.85" />
+                            <circle cx="100" cy="48" r="18" fill="rgba(213,206,163,0.1)" opacity="0.5" />
+                            <!-- Cross-hairs inside magnifier -->
+                            <line x1="100" y1="34" x2="100" y2="62" stroke="#93785B" stroke-width="1" opacity="0.4"
+                                stroke-dasharray="3 2" />
+                            <line x1="86" y1="48" x2="114" y2="48" stroke="#93785B" stroke-width="1" opacity="0.4"
+                                stroke-dasharray="3 2" />
+                            <!-- Handle -->
+                            <line x1="118" y1="65" x2="133" y2="82" stroke="#D5CEA3" stroke-width="5"
+                                stroke-linecap="round" opacity="0.8" />
+                            <!-- Small decorative dots -->
+                            <circle cx="20" cy="20" r="2" fill="#D5CEA3" opacity="0.2" />
+                            <circle cx="145" cy="20" r="3" fill="#93785B" opacity="0.2" />
+                            <circle cx="140" cy="95" r="2" fill="#D5CEA3" opacity="0.15" />
+                        </svg>
+                    </div>
+                    <div class="project-body">
+                        <h3>Google Search Analysis</h3>
+                        <p>
+                            An AI-powered application that ingests Google Search query data and analyses trends,
+                            patterns, and intent using the <strong>Gemini API</strong>. Visualises results with
+                            interactive, dynamic charts via <strong>Chart.js</strong>.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Gemini API</span>
+                            <span class="tech-badge">Chart.js</span>
+                            <span class="tech-badge">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://google-search-analysis.vercel.app/" target="_blank" rel="noopener"
+                                class="project-link">
+                                <i class='bx bx-link-external'></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Attelp -->
+                <article class="project-card reveal" style="transition-delay: 0.15s;">
+                    <div class="project-banner banner-attelp">
+                        <!-- Attelp: clipboard with checkmarks -->
+                        <svg width="160" height="110" viewBox="0 0 160 110" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1;">
+                            <!-- Decorative dots -->
+                            <circle cx="25" cy="22" r="2.5" fill="#D5CEA3" opacity="0.2" />
+                            <circle cx="135" cy="22" r="2.5" fill="#D5CEA3" opacity="0.2" />
+                            <circle cx="25" cy="90" r="2.5" fill="#D5CEA3" opacity="0.15" />
+                            <circle cx="135" cy="90" r="2.5" fill="#D5CEA3" opacity="0.15" />
+                            <!-- Clipboard body -->
+                            <rect x="52" y="22" width="56" height="70" rx="6" fill="#D5CEA3" opacity="0.12" />
+                            <rect x="52" y="22" width="56" height="70" rx="6" stroke="#D5CEA3" stroke-width="1.5"
+                                opacity="0.35" />
+                            <!-- Clip top -->
+                            <rect x="68" y="17" width="24" height="10" rx="5" fill="#93785B" opacity="0.7" />
+                            <!-- Row 1 - check -->
+                            <rect x="62" y="42" width="9" height="9" rx="2" stroke="#D5CEA3" stroke-width="1.5"
+                                fill="rgba(213,206,163,0.1)" opacity="0.7" />
+                            <polyline points="64,46.5 66.5,49 70,44" stroke="#D5CEA3" stroke-width="1.8" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+                            <line x1="76" y1="46" x2="100" y2="46" stroke="#D5CEA3" stroke-width="1.5" opacity="0.4"
+                                stroke-linecap="round" />
+                            <!-- Row 2 - check -->
+                            <rect x="62" y="57" width="9" height="9" rx="2" stroke="#D5CEA3" stroke-width="1.5"
+                                fill="rgba(213,206,163,0.1)" opacity="0.7" />
+                            <polyline points="64,61.5 66.5,64 70,59" stroke="#D5CEA3" stroke-width="1.8" fill="none"
+                                stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+                            <line x1="76" y1="61" x2="96" y2="61" stroke="#D5CEA3" stroke-width="1.5" opacity="0.4"
+                                stroke-linecap="round" />
+                            <!-- Row 3 - empty box -->
+                            <rect x="62" y="72" width="9" height="9" rx="2" stroke="#93785B" stroke-width="1.5"
+                                fill="none" opacity="0.5" />
+                            <line x1="76" y1="76" x2="98" y2="76" stroke="#93785B" stroke-width="1.5" opacity="0.3"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="project-body">
+                        <h3>Attelp — Attendance Manager</h3>
+                        <p>
+                            A university attendance management system built for efficiency. Students and faculty can
+                            track, manage, and export attendance records seamlessly using a lightweight
+                            <strong>PHP + JSON</strong> backend with a clean JS interface.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-badge">PHP</span>
+                            <span class="tech-badge">JavaScript</span>
+                            <span class="tech-badge">JSON</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- MyVirtualCafe -->
+                <article class="project-card reveal" style="transition-delay: 0.2s;">
+                    <div class="project-banner banner-cafe">
+                        <!-- MyVirtualCafe: steaming coffee cup -->
+                        <svg width="160" height="110" viewBox="0 0 160 110" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1;">
+                            <!-- Background glow -->
+                            <ellipse cx="80" cy="80" rx="42" ry="16" fill="#93785B" opacity="0.12" />
+                            <!-- Decorative floating beans -->
+                            <ellipse cx="32" cy="38" rx="7" ry="4.5" fill="#93785B" opacity="0.22"
+                                transform="rotate(-25 32 38)" />
+                            <line x1="32" y1="33.5" x2="32" y2="42.5" stroke="#2E1D0E" stroke-width="1" opacity="0.4"
+                                transform="rotate(-25 32 38)" />
+                            <ellipse cx="128" cy="30" rx="7" ry="4.5" fill="#93785B" opacity="0.18"
+                                transform="rotate(20 128 30)" />
+                            <line x1="128" y1="25.5" x2="128" y2="34.5" stroke="#2E1D0E" stroke-width="1" opacity="0.4"
+                                transform="rotate(20 128 30)" />
+                            <!-- Steam -->
+                            <path d="M68 28 Q65 20 68 13" stroke="#D5CEA3" stroke-width="2" stroke-linecap="round"
+                                fill="none" opacity="0.5" />
+                            <path d="M80 25 Q77 17 80 10" stroke="#D5CEA3" stroke-width="2" stroke-linecap="round"
+                                fill="none" opacity="0.6" />
+                            <path d="M92 28 Q89 20 92 13" stroke="#D5CEA3" stroke-width="2" stroke-linecap="round"
+                                fill="none" opacity="0.5" />
+                            <!-- Cup body -->
+                            <path d="M55 38 L61 84 Q62 89 68 89 L92 89 Q98 89 99 84 L105 38 Z" fill="#D5CEA3"
+                                opacity="0.9" />
+                            <!-- Rim -->
+                            <rect x="52" y="34" width="56" height="7" rx="3.5" fill="#EAE3C8" opacity="0.95" />
+                            <!-- Coffee surface -->
+                            <ellipse cx="80" cy="37.5" rx="25" ry="4" fill="#93785B" opacity="0.6" />
+                            <!-- Subtle highlight -->
+                            <path d="M61 48 Q59 66 62 80" stroke="rgba(255,255,255,0.15)" stroke-width="3"
+                                stroke-linecap="round" fill="none" />
+                            <!-- Handle -->
+                            <path d="M105 48 Q118 48 118 60 Q118 72 105 72" stroke="#93785B" stroke-width="4.5"
+                                stroke-linecap="round" fill="none" opacity="0.8" />
+                            <!-- Saucer -->
+                            <ellipse cx="80" cy="91" rx="34" ry="6" fill="#93785B" opacity="0.45" />
+                            <ellipse cx="80" cy="91" rx="26" ry="4" fill="#A8906F" opacity="0.35" />
+                        </svg>
+                    </div>
+                    <div class="project-body">
+                        <h3>MyVirtualCafe Web App</h3>
+                        <p>
+                            A warm, immersive virtual café environment with built-in productivity features and an
+                            <strong>AI assistant</strong>. The perfect digital third place for focus and relaxation.
+                            Deployed on <strong>Netlify</strong> for lightning-fast access.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-badge">JavaScript</span>
+                            <span class="tech-badge">AI Assistant</span>
+                            <span class="tech-badge">Netlify</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://myvirtualcafe.netlify.app/" target="_blank" rel="noopener"
+                                class="project-link">
+                                <i class='bx bx-link-external'></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+       CONTACT / FOOTER
+       ======================== -->
+    <footer id="contact">
+        <div class="container">
+            <div class="contact-wrap">
+                <div class="contact-left reveal">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Let's Build Something Over Coffee</h2>
+                    <p>
+                        Whether you have a project idea, an internship opportunity, or just want to chat about
+                        data, AI, or music — my inbox is always open. I'd love to connect!
+                    </p>
+                </div>
+
+                <div class="contact-links reveal" style="transition-delay: 0.15s;">
+                    <a href="mailto:Bosevaibhav0@gmail.com" class="contact-link-item">
+                        <div class="cli-icon"><i class='bx bxs-envelope'></i></div>
+                        <div class="cli-info">
+                            <h4>Email — Click to Send Message</h4>
+                            <span>Bosevaibhav0@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/vaibhavbose/" target="_blank" rel="noopener"
+                        class="contact-link-item">
+                        <div class="cli-icon"><i class='bx bxl-linkedin'></i></div>
+                        <div class="cli-info">
+                            <h4>LinkedIn</h4>
+                            <span>linkedin.com/in/vaibhav-bose</span>
+                        </div>
+                    </a>
+                    <a href="https://github.com/vaibhavbose" target="_blank" rel="noopener" class="contact-link-item">
+                        <div class="cli-icon"><i class='bx bxl-github'></i></div>
+                        <div class="cli-info">
+                            <h4>GitHub</h4>
+                            <span>github.com/vaibhavbose</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-signoff">
+                    <span>Brewed with code</span> by Vaibhav ☕
+                </p>
+                <p class="footer-copy">© 2026 Vaibhav Bose. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTop" aria-label="Scroll to top">
+        <i class='bx bx-chevron-up'></i>
+    </button>
+
+    <!-- ========================
+       JAVASCRIPT
+       ======================== -->
+    <script>
+        /* ============================
+           NAVBAR: Scroll & Mobile Toggle
+           ============================ */
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        // Add 'scrolled' class to navbar on scroll
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 30);
+            scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+        }, { passive: true });
+
+        // Mobile hamburger toggle
+        hamburger.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close mobile nav on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        /* ============================
+           SCROLL-TO-TOP BUTTON
+           ============================ */
+        const scrollTopBtn = document.getElementById('scrollTop');
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ============================
+           REVEAL ON SCROLL (IntersectionObserver)
+           ============================ */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Unobserve after reveal so it only triggers once
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        // Observe all elements with the 'reveal' class
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        /* ============================
+           SMOOTH ACTIVE NAV HIGHLIGHT
+           ============================ */
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        const navAnchors = document.querySelectorAll('.nav-links a');
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navAnchors.forEach(a => {
+                        a.style.color = '';
+                        if (a.getAttribute('href') === `#${id}`) {
+                            a.style.color = 'var(--espresso)';
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.4 });
+
+        /* ---- Brew Interlude Animation Controller ---- */
+        (function () {
+            const stage = document.getElementById('brewStage');
+            const container = document.getElementById('brewBeans');
+            const label = document.getElementById('brewLabel');
+            const sublabel = document.getElementById('brewSublabel');
+            const dots = [0, 1, 2, 3].map(i => document.getElementById('bd' + i));
+
+            if (!stage) return;
+
+            const phases = [
+                { cls: 'phase-grind', label: 'Grinding the Beans&hellip;', sub: 'Just a moment &mdash; crafting something special', dot: 0 },
+                { cls: 'phase-brew', label: 'Brewing Your Coffee&hellip;', sub: 'Patience &mdash; the best things take time', dot: 1 },
+                { cls: 'phase-steam', label: 'Almost Ready&hellip;', sub: 'The aroma is filling the room', dot: 2 },
+                { cls: 'phase-serve', label: 'Your Coffee is Served <svg style="display:inline;vertical-align:middle;margin-left:6px" width="28" height="24" viewBox="0 0 28 24" fill="none"><path d="M4 6 L6 20 Q6.5 22 9 22 L19 22 Q21.5 22 22 20 L24 6 Z" fill="#D5CEA3" opacity="0.95"/><rect x="3" y="4" width="22" height="4" rx="2" fill="#E8DEBB" opacity="0.9"/><rect x="5" y="8" width="18" height="10" fill="#93785B" opacity="0.7" clip-path="url(#cc)"/><path d="M22 10 Q27 10 27 14 Q27 18 22 18" stroke="#C4A96A" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/><path d="M10 2 Q11 0 10 -1" stroke="#D5CEA3" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M14 1 Q15 -1 14 -2" stroke="#D5CEA3" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/></svg>', sub: 'Scroll down to explore my story', dot: 3 },
+            ];
+
+            let started = false;
+
+            // Create animated beans
+            function spawnBeans() {
+                const beanColors = ['#93785B', '#7A634A', '#6B4226', '#A8906F', '#5C3D2E'];
+                for (let i = 0; i < 22; i++) {
+                    const bean = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    bean.setAttribute('width', '18');
+                    bean.setAttribute('height', '12');
+                    bean.setAttribute('viewBox', '0 0 18 12');
+                    bean.innerHTML = `
+                      <ellipse cx="9" cy="6" rx="8" ry="5" fill="${beanColors[i % beanColors.length]}" opacity="0.85"/>
+                      <path d="M9 1.5 Q10.5 6 9 10.5" stroke="#2A1A0F" stroke-width="1" fill="none" opacity="0.5"/>
+                    `;
+                    bean.classList.add('brew-bean');
+                    bean.style.left = (5 + Math.random() * 90) + '%';
+                    bean.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+                    bean.style.animationDelay = (Math.random() * 3.5) + 's';
+                    bean.style.animationName = 'beanFall';
+                    bean.style.transform = `rotate(${Math.random() * 360}deg) scale(${0.7 + Math.random() * 0.8})`;
+                    container.appendChild(bean);
+                }
+            }
+
+            function setPhase(idx) {
+                // Remove old phase classes
+                phases.forEach(p => stage.classList.remove(p.cls));
+                stage.classList.add(phases[idx].cls);
+                // Update label with fade
+                label.style.opacity = '0';
+                sublabel.style.opacity = '0';
+                setTimeout(() => {
+                    label.innerHTML = phases[idx].label;
+                    sublabel.innerHTML = phases[idx].sub;
+                    label.style.opacity = '1';
+                    sublabel.style.opacity = '1';
+                }, 250);
+                // Update dots
+                dots.forEach((d, i) => d.classList.toggle('active', i <= phases[idx].dot));
+            }
+
+            function startBrew() {
+                if (started) return;
+                started = true;
+                spawnBeans();
+
+                // Phase 0: grind
+                setPhase(0);
+                // Phase 1: brew
+                setTimeout(() => setPhase(1), 2200);
+                // Phase 2: steam
+                setTimeout(() => setPhase(2), 4400);
+                // Phase 3: serve
+                setTimeout(() => setPhase(3), 6400);
+            }
+
+            // Trigger when section enters viewport
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) { startBrew(); observer.disconnect(); }
+            }, { threshold: 0.3 });
+            observer.observe(document.getElementById('brew'));
+        })();
+
+        sections.forEach(s => sectionObserver.observe(s));
+    </script>
+</body>
+
+</html>
